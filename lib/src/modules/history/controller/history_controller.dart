@@ -18,9 +18,6 @@ abstract class _HistoryControllerBase with Store {
   @observable
   List<AddressModel> addresses = <AddressModel>[];
 
-  @observable
-  Map<String, dynamic> statistics = {};
-
   @action
   Future<void> loadHistory() async {
     isLoading = true;
@@ -28,7 +25,6 @@ abstract class _HistoryControllerBase with Store {
 
     try {
       addresses = await _service.getSearchHistory();
-      statistics = await _service.getHistoryStatistics();
     } catch (e) {
       errorMessage = 'Erro ao carregar histórico: $e';
     } finally {
@@ -51,7 +47,6 @@ abstract class _HistoryControllerBase with Store {
     try {
       await _service.clearSearchHistory();
       addresses.clear();
-      statistics.clear();
     } catch (e) {
       errorMessage = 'Erro ao limpar histórico: $e';
     }
@@ -66,16 +61,7 @@ abstract class _HistoryControllerBase with Store {
   bool get hasAddresses => addresses.isNotEmpty;
 
   @computed
-  int get totalAddresses => statistics['totalAddresses'] ?? 0;
-
-  @computed
-  int get uniqueCities => statistics['uniqueCities'] ?? 0;
-
-  @computed
-  int get uniqueStates => statistics['uniqueStates'] ?? 0;
-
-  @computed
-  DateTime? get lastConsultedAt => statistics['lastConsultedAt'];
+  int get totalAddresses => addresses.length;
 
   // Inicializar dados
   Future<void> init() async {

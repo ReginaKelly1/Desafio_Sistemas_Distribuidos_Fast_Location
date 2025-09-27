@@ -1,81 +1,60 @@
-# FastLocation
+FastLocation
 
-Este projeto foi desenvolvido como parte do desafio da disciplina de Sistemas Móveis e Distribuídos. O objetivo era criar um app para consulta de CEP e endereços que ajudasse os entregadores da empresa FastDelivery.
+Olá! Este é o um projeto desenvolvido para a disciplina de Sistemas Móveis e Distribuídos. Criei um aplicativo simples e funcional para consulta de CEPs, pensado especialmente para ajudar os entregadores da FastDelivery a localizarem endereços com mais agilidade.
 
-## O que o app faz
+Funcionalidades
 
-- Consulta CEP na API do ViaCEP
-- Mostra os dados do endereço de forma organizada
-- Salva as consultas no celular (funciona offline)
-- Tem uma tela de histórico com estatísticas
-- Interface bonita e fácil de usar
+Consulta de CEP: Basta digitar um CEP e o app exibe o endereço completo (logradouro, bairro, cidade, UF, etc.).
+Integração com a API ViaCEP: Utiliza uma API gratuita, confiável e atualizada com todos os CEPs do Brasil.
+Armazenamento local: Todo CEP consultado é salvo automaticamente no dispositivo.
+Histórico de consultas: Uma tela dedicada permite visualizar, deletar consultas individuais ou limpar todo o histórico.
+Interface intuitiva: Design limpo e focado na usabilidade, pensado para uso rápido no dia a dia.
 
-## Tecnologias que usei
+Tecnologias utilizadas
 
-- **Flutter** - Para criar o app
-- **MobX** - Para gerenciar o estado (deixa tudo reativo)
-- **Hive** - Banco de dados local (mais rápido que SQLite)
-- **Dio** - Para fazer as requisições HTTP
-- **API ViaCEP** - Para buscar os dados dos endereços
+Flutter: Escolhido por permitir o desenvolvimento multiplataforma (Android e iOS) com um único código base.
+MobX: Utilizado para gerenciamento de estado — foi minha primeira experiência com essa abordagem, e me ajudou muito a manter o código organizado e reativo.
+Hive: Banco de dados NoSQL local, leve e fácil de integrar, indicado pelo professor como alternativa mais simples ao SQLite.
+Dio: Biblioteca para requisições HTTP, usada para se comunicar com a API do ViaCEP.
+ViaCEP: API pública e gratuita para consulta de CEPs no Brasil.
 
-## Como executar
+Como executar o projeto
 
-Precisa ter o Flutter instalado na máquina.
+Certifique-se de ter o Flutter instalado e, em seguida, execute os seguintes comandos no terminal:
 
-1. Baixe as dependências:
-```bash
-flutter pub get
-```
+bash
 
-2. Gere os arquivos necessários (MobX e Hive):
-```bash
-flutter packages pub run build_runner build
-```
+1 flutter pub get
+2 flutter pub run build_runner build --delete-conflicting-outputs
+3 flutter run
 
-3. Execute:
-```bash
-flutter run
-```
+Dica: o parâmetro --delete-conflicting-outputs evita erros comuns ao gerar os arquivos do MobX. 
 
-## Estrutura que criei
+Estrutura do projeto
+Segui as boas práticas ensinadas em aula para manter o código limpo e escalável:
 
-Organizei tudo seguindo uma arquitetura limpa:
+lib/main.dart: Ponto de entrada da aplicação.
+src/shared/: Recursos compartilhados, como cores, estilos e constantes.
+src/routes/: Definição das rotas de navegação entre telas.
+src/http/: Configuração e serviços para chamadas à API (ViaCEP).
+src/modules/: Cada funcionalidade (tela) foi isolada em seu próprio módulo, facilitando manutenção e testes.
+Resultados alcançados
 
-```
-lib/
-├── main.dart              # Arquivo principal
-└── src/
-    ├── shared/            # Coisas que uso em todo lugar
-    │   ├── colors/        # Cores do app
-    │   ├── metrics/       # Tamanhos e espaçamentos
-    │   └── storage/       # Configuração do banco local
-    ├── routes/            # Rotas de navegação
-    ├── http/              # Configuração da API
-    └── modules/           # Módulos do app
-        ├── initial/       # Tela de abertura
-        ├── home/          # Tela principal
-        └── history/       # Tela de histórico
-```
+Tela inicial
 
-## Principais funcionalidades
+Campo para digitar o CEP e botão de busca.
+Exibição clara do endereço quando encontrado.
+Mensagem de erro amigável caso o CEP seja inválido ou não exista.
+Salvamento automático de todas as consultas.
 
-**Tela Principal:**
-- Digite um CEP e veja o endereço completo
-- Busca rápida na API do ViaCEP
-- Salva automaticamente no histórico
-- Mostra mensagens de erro quando o CEP não existe
+Tela de histórico
 
-**Tela de Histórico:**
-- Ve todas as consultas que já fez
-- Estatísticas legais (quantas cidades, estados, etc.)
-- Pode apagar consultas individuais
-- Botão para limpar tudo
+Lista todas as consultas salvas localmente.
+Opção de excluir uma entrada específica.
+Botão para limpar todo o histórico de uma só vez.
 
-**Recursos extras:**
-- Funciona offline (usa o que já foi consultado)
-- Interface bonita e animada
-- Código bem organizado e comentado
+Apesar do design simples, priorizei a funcionalidade e a experiência do usuário, especialmente pensando em entregadores que precisam de respostas rápidas e confiáveis.
 
----
+Projeto desenvolvido para a disciplina de Sistemas Móveis e Distribuídos 
 
-*Projeto desenvolvido para a disciplina de Sistemas Móveis e Distribuídos*
+
